@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backlink Monitoring Software</title>
+  <meta name="description" content="Track backlinks and keep them healthy. Check if links are live, indexed, and using the right anchor. Download the app or use it in your browser." />
+  <meta name="theme-color" content="#6366F1" />
+  <style>
+    :root{
+      --brand:#6366F1; --bg:#ffffff; --text:#0f172a; --muted:#475569; --soft:#64748b;
+      --border:#e2e8f0; --card:#ffffff; --chip:#f1f5f9; --chip-text:#0f172a;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#fff}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn.block{display:inline-flex;align-items:center;justify-content:center}
+    .shadow{box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+    header.sticky{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+    .h{height:64px}
+    .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+    .logo .mark{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:rgba(99,102,241,.12);color:var(--brand)}
+    nav a{color:#334155}
+    nav a:hover{color:#0f172a}
+    .hero{background:radial-gradient(70% 50% at 50% 0%, rgba(99,102,241,.12), rgba(99,102,241,0) 60%), linear-gradient(#ffffff, #f8fafc)}
+    .grid{display:grid;gap:24px}
+    .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:960px){.grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr}}
+    h1{font-size:42px;line-height:1.1;margin:0}
+    h2{font-size:28px;margin:0}
+    h3{font-size:18px;margin:0}
+    p{margin:8px 0 0;color:#475569}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .table{width:100%;border-collapse:collapse;font-size:14px}
+    .table th,.table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+    .badge{display:inline-block;font-size:12px;line-height:18px;border-radius:9999px;padding:1px 8px;background:var(--chip);color:var(--chip-text)}
+    .b-ok{background:#dcfce7;color:#065f46}
+    .b-warn{background:#fef3c7;color:#92400e}
+    .b-bad{background:#fee2e2;color:#991b1b}
+    .b-unk{background:#e2e8f0;color:#334155}
+    .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .iwrap{width:40px;height:40px;border-radius:10px;background:rgba(99,102,241,.12);color:var(--brand);display:flex;align-items:center;justify-content:center}
+    details{border-top:1px solid var(--border);padding:16px 0}
+    details:first-of-type{border-top:0}
+    summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+    summary svg{transition:transform .2s ease}
+    details[open] summary svg{transform:rotate(180deg)}
+    .footer{border-top:1px solid var(--border);padding:40px 0;background:#fff}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <!-- Header -->
+  <header class="sticky">
+    <div class="container h" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a class="logo" href="/">
+        <span class="mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M10 13l-2 2a4 4 0 1 1-5-5l2-2"/><path d="M14 11l2-2a4 4 0 1 1 5 5l-2 2"/><path d="M11 10l2 2"/></svg>
+        </span>
+        Backlink Monitor
+      </a>
+      <nav style="display:flex;gap:24px;font-size:14px;align-items:center">
+        <a href="#features">Features</a>
+        <a href="#checks">What it checks</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="/app" class="btn primary block">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="main" class="hero">
+    <div class="container" style="padding:72px 16px 40px 16px;">
+      <div class="grid g2" style="align-items:center">
+        <div>
+          <h1>Backlink Monitoring Software</h1>
+          <p style="font-size:18px;margin-top:12px;max-width:640px">Track your backlinks. Make sure the link is there, the anchor is right, and the page is still indexed.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <a href="#" class="btn primary">Open in browser</a>
+            <a href="#" class="btn">Download app</a>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:#64748b;font-size:14px">
+            <span style="display:inline-flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:9999px;background:#10b981"></span> Live check</span>
+            <span style="display:inline-flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:9999px;background:#6366f1"></span> Anchor match</span>
+            <span style="display:inline-flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:9999px;background:#f59e0b"></span> Index status</span>
+          </div>
+        </div>
+        <div class="card shadow">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:600">Live Monitor</div>
+            <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:9999px;background:#10b981"></span><span style="width:10px;height:10px;border-radius:9999px;background:#f59e0b"></span><span style="width:10px;height:10px;border-radius:9999px;background:#ef4444"></span></div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="table">
+              <thead style="color:#64748b">
+                <tr>
+                  <th>Page</th><th>Link</th><th>Anchor</th><th>Status</th><th>Index</th><th>Rel</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>/blog/tools</td><td>yourdomain.com</td><td>Your Brand</td>
+                  <td><span class="badge b-ok">Alive</span></td>
+                  <td><span class="badge b-ok">Indexed</span></td>
+                  <td>dofollow</td>
+                </tr>
+                <tr>
+                  <td>/case-study/abc</td><td>yourdomain.com</td><td>Your Brand</td>
+                  <td><span class="badge b-warn">Anchor changed</span></td>
+                  <td><span class="badge b-unk">Unknown</span></td>
+                  <td>nofollow</td>
+                </tr>
+                <tr>
+                  <td>/partners</td><td>yourdomain.com</td><td>Your Brand</td>
+                  <td><span class="badge b-bad">Missing</span></td>
+                  <td><span class="badge b-bad">Not indexed</span></td>
+                  <td>sponsored</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top:14px;display:flex;gap:10px">
+              <button class="btn primary">Run check</button>
+              <button class="btn">Export CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Feature Highlights (your four items + integrations) -->
+  <section id="features" style="padding:56px 0;background:#fff">
+    <div class="container">
+      <h2>Built-in automation</h2>
+      <p>Set it once. We keep watching.</p>
+      <div class="grid g4" style="margin-top:20px">
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 style="margin-top:10px">Automated runs every 24h</h3>
+          <p class="muted">Daily checks. No manual work.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3 style="margin-top:10px">Email and Telegram notifications</h3>
+          <p class="muted">Get alerts where you work.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M22 3L11 14"/><path d="M22 3l-7 18-3-7-7-3 17-8z"/></svg></div>
+          <h3 style="margin-top:10px">Automated email to publisher</h3>
+          <p class="muted">If a link is removed, we send the email for you.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+          <h3 style="margin-top:10px">Free plan</h3>
+          <p class="muted">Start for free. Upgrade when ready.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M9 7h6"/><path d="M9 12h6"/><path d="M9 17h6"/><path d="M5 7h.01"/><path d="M5 12h.01"/><path d="M5 17h.01"/></svg></div>
+          <h3 style="margin-top:10px">Third‑party integrations</h3>
+          <p class="muted">Connect via <a href="https://zapier.com/" target="_blank" rel="noopener">Zapier</a>, kick off indexing services if a page gets de‑indexed, and plug in <a href="https://ahrefs.com/" target="_blank" rel="noopener">Ahrefs</a> or <a href="https://moz.com/" target="_blank" rel="noopener">Moz</a> for metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it checks -->
+  <section id="checks" style="padding:56px 0;background:#f8fafc">
+    <div class="container">
+      <h2>What it checks</h2>
+      <p>No buzzwords. Just the checks you need to protect your rankings.</p>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M10 13l-2 2a4 4 0 1 1-5-5l2-2"/><path d="M14 11l2-2a4 4 0 1 1 5 5l-2 2"/><path d="M11 10l2 2"/></svg></div>
+          <h3 style="margin-top:10px">Link is present</h3>
+          <p class="muted">We confirm the target link is on the page. If it is gone, you see it fast.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 12l3 3 7-7"/></svg></div>
+          <h3 style="margin-top:10px">Anchor match</h3>
+          <p class="muted">We compare the anchor text you expect with what we find on the page.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <h3 style="margin-top:10px">Index status</h3>
+          <p class="muted">We flag pages with noindex and show index status when available.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h6l5 5-6 6-5-5V7z"/><circle cx="9.5" cy="9.5" r="1.5"/></svg></div>
+          <h3 style="margin-top:10px">Rel flags</h3>
+          <p class="muted">See nofollow, sponsored, or ugc. Know what you get.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16v-4"/><path d="M12 16v-8"/><path d="M17 16v-6"/></svg></div>
+          <h3 style="margin-top:10px">Simple reports</h3>
+          <p class="muted">Filter by status. Export a CSV. Share it with clients fast.</p>
+        </div>
+        <div class="card shadow">
+          <div class="iwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="10" rx="2"/><path d="M7 18h6"/><rect x="18" y="7" width="3" height="7" rx="1"/></svg></div>
+          <h3 style="margin-top:10px">Works your way</h3>
+          <p class="muted">Use it in your browser or download the desktop app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="padding:56px 0;background:#fff">
+    <div class="container">
+      <h2>Simple pricing</h2>
+      <p>Start small. Scale when you need more checks.</p>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="card shadow">
+          <div style="color:#64748b;font-size:14px">Starter</div>
+          <div style="font-size:32px;font-weight:700">$0</div>
+          <p>Good for testing.</p>
+          <ul style="margin:14px 0 0 18px;color:#334155;font-size:14px;line-height:1.8">
+            <li>Up to 50 pages</li>
+            <li>Manual checks</li>
+            <li>CSV export</li>
+          </ul>
+          <a href="/app" class="btn" style="margin-top:16px">Get Started</a>
+        </div>
+        <div class="card shadow" style="border:2px solid var(--brand);position:relative">
+          <div style="position:absolute;right:16px;top:-10px;background:var(--brand);color:#fff;font-size:12px;padding:2px 8px;border-radius:9999px">Popular</div>
+          <div style="color:#64748b;font-size:14px">Pro</div>
+          <div style="font-size:32px;font-weight:700">$29<span style="font-size:16px;font-weight:400;color:#64748b">/mo</span></div>
+          <p>For freelancers and small teams.</p>
+          <ul style="margin:14px 0 0 18px;color:#334155;font-size:14px;line-height:1.8">
+            <li>Up to 1,000 pages</li>
+            <li>Scheduled checks</li>
+            <li>Email alerts</li>
+          </ul>
+          <a href="/app" class="btn primary" style="margin-top:16px">Get Started</a>
+        </div>
+        <div class="card shadow">
+          <div style="color:#64748b;font-size:14px">Agency</div>
+          <div style="font-size:32px;font-weight:700">$79<span style="font-size:16px;font-weight:400;color:#64748b">/mo</span></div>
+          <p>For big sites and many clients.</p>
+          <ul style="margin:14px 0 0 18px;color:#334155;font-size:14px;line-height:1.8">
+            <li>Up to 10,000 pages</li>
+            <li>Team access</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="/app" class="btn" style="margin-top:16px">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding:56px 0;background:#f8fafc">
+    <div class="container" style="max-width:900px">
+      <h2>Common questions</h2>
+      <p>Short answers. No jargon.</p>
+      <div style="margin-top:10px">
+        <details>
+          <summary>How do you check if a link is still there?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>We fetch the page and look for the exact link you added. If it is gone, we mark it as missing.</p>
+        </details>
+        <details>
+          <summary>Do you verify anchor text?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Yes. We compare the anchor you expect with the text we find on the link.</p>
+        </details>
+        <details>
+          <summary>Can you tell if a page is indexed?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>We can use <a href="https://developers.google.com/custom-search/v1/overview" target="_blank" rel="noopener">Google's Custom Search API</a> with your key to check index presence, based on Google's data.</p>
+        </details>
+        <details>
+          <summary>Do you show SEO stats like traffic or DR/DA?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>No by default. You can connect your <a href="https://ahrefs.com/" target="_blank" rel="noopener">Ahrefs</a> or <a href="https://moz.com/" target="_blank" rel="noopener">Moz</a> API key and we display page and domain rating and other metrics for each page.</p>
+        </details>
+        <details>
+          <summary>Do you integrate with Zapier or indexing services?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Yes. Use <a href="https://zapier.com/" target="_blank" rel="noopener">Zapier</a> to connect many apps. You can trigger third‑party indexing services when a page gets de‑indexed and push metrics from Ahrefs or Moz.</p>
+        </details>
+        <details>
+          <summary>Can you help me acquire new backlinks?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>We focus on monitoring. For acquisition, we recommend <a href="https://cheapseo.io/" target="_blank" rel="noopener">CheapSEO.io</a> or <a href="https://upbuild.io/" target="_blank" rel="noopener">UpBuild.io</a>. Some plans include backlink monitoring—check their details.</p>
+        </details>
+        <details>
+          <summary>Do you store my API keys?<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Keys are encrypted at rest. You can remove them any time from your settings.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA bottom -->
+  <section style="padding:40px 0;background:#fff">
+    <div class="container card shadow" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="font-size:22px;margin:0">Keep your backlinks healthy</h3>
+        <p style="margin-top:6px">Start tracking today. It takes minutes.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#" class="btn primary">Open in browser</a>
+        <a href="#" class="btn">Download app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+      <div>
+        <div class="logo"><span class="mark"><svg class="icon" viewBox="0 0 24 24"><path d="M10 13l-2 2a4 4 0 1 1-5-5l2-2"/><path d="M14 11l2-2a4 4 0 1 1 5 5l-2 2"/><path d="M11 10l2 2"/></svg></span>Backlink Monitor</div>
+        <p style="margin-top:10px">Lightweight monitoring for serious SEO work.</p>
+      </div>
+      <div>
+        <div style="font-weight:600">Product</div>
+        <ul style="list-style:none;padding:0;margin:10px 0 0 0;color:#475569">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#checks">What it checks</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-weight:600">Contact</div>
+        <ul style="list-style:none;padding:0;margin:10px 0 0 0;color:#475569">
+          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><a href="#">Status</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:14px;color:#64748b">© <span id="y"></span> Backlink Monitor</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
